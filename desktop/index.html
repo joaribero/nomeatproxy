@@ -189,7 +189,11 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
     <span class="opt" data-t="m-file">File</span><span class="opt" data-t="m-view">View</span>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="es" aria-pressed="false" title="Español">ES</button>
+      <button type="button" data-lang="pt" aria-pressed="false" title="Português">PT</button>
+      <button type="button" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+      <button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+      <button type="button" data-lang="it" aria-pressed="false" title="Italiano">IT</button>
     </div>
     <span class="clock" id="clock">Wed 2 Dec 12:00</span>
   </div>
@@ -403,11 +407,12 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
         </div>
       </section>
 
-      <section class="win" data-icon="doc" aria-labelledby="t-about" style="max-width: 400px; width: 100%; box-sizing: border-box;">
+      <section class="win" data-icon="doc" aria-labelledby="t-about" style="max-width: 460px; width: 100%; box-sizing: border-box;">
         <div class="tb"><h2 id="t-about" data-t="about-h2">about_this_page.txt</h2></div>
-        <div class="wb small" data-t="about-body">
-          <p>Inspired by <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p>
-          <p>Ironically, this page was made with AI. A human read every word before publishing it, though.</p>
+        <div class="wb small">
+          <p data-t="disclaimer" style="color: var(--fg)">This page is tongue-in-cheek. It isn't aimed at anyone in particular, and it's not against AI (AI helped make it, after all). If someone sent you this link, they're not mad at you. They just want to help you faster.</p>
+          <p data-t="f-inspired">Inspired by <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p>
+          <p data-t="f-ai">Ironically, this page was made with AI. A human read every word before publishing it, though.</p>
         </div>
       </section>
     </div>
@@ -417,6 +422,7 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
   <canvas class="steak" id="steak" width="16" height="15" aria-hidden="true"></canvas>
 </div>
 
+<script src="langs.js"></script>
 <script>
 (function () {
   /* ---------- Spanish translations (English lives in the markup) ---------- */
@@ -486,6 +492,9 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
     'copy': `Copiar texto`,
     'about-h2': `acerca_de_esta_pagina.txt`,
     'about-body': `<p>Inspirado en <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p><p>Irónicamente, esta página se hizo con IA. Eso sí, una persona leyó cada palabra antes de publicarla.</p>`,
+    'disclaimer': `Esta página es medio en broma. No apunta a nadie en particular y no está en contra de la IA (al fin y al cabo, la IA ayudó a hacerla). Si alguien te envió este enlace, no está enojado contigo. Solo quiere poder ayudarte más rápido.`,
+    'f-inspired': `Inspirado en <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.`,
+    'f-ai': `Irónicamente, esta página se hizo con IA. Eso sí, una persona leyó cada palabra antes de publicarla.`,
     'dock-aria': `Ventanas`
   };
   var UI = {
@@ -508,6 +517,16 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
       locale: 'es-ES'
     }
   };
+  var T = { es: ES };
+  var EXTRA = (window.NMP && window.NMP.langs) || {};
+  Object.keys(EXTRA).forEach(function (k) {
+    T[k] = window.NMP.desktop(EXTRA[k]);
+    UI[k] = window.NMP.desktopUI(EXTRA[k]);
+  });
+  var LANGS = ['en', 'es'].concat(Object.keys(EXTRA));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+    if (LANGS.indexOf(b.dataset.lang) < 0) b.hidden = true;
+  });
   var lang = 'en';
 
   /* ---------- Pixel art ---------- */
@@ -675,14 +694,15 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
 
   function setLang(l) {
-    lang = l === 'es' ? 'es' : 'en';
+    lang = LANGS.indexOf(l) >= 0 ? l : 'en';
     document.documentElement.lang = lang;
+    var D = T[lang] || {};
     tEls.forEach(function (el) {
-      var v = lang === 'es' && ES[el.dataset.t] != null ? ES[el.dataset.t] : el._en;
+      var v = D[el.dataset.t] != null ? D[el.dataset.t] : el._en;
       if (el.tagName === 'TEXTAREA') el.value = v; else el.innerHTML = v;
     });
     aEls.forEach(function (el) {
-      el.setAttribute('aria-label', lang === 'es' && ES[el.dataset.ta] ? ES[el.dataset.ta] : el._enA);
+      el.setAttribute('aria-label', D[el.dataset.ta] ? D[el.dataset.ta] : el._enA);
     });
     var u = UI[lang];
     ctrlSets.forEach(function (c) {
@@ -707,17 +727,18 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
   });
   window.addEventListener('hashchange', function () {
     var h = location.hash.slice(1);
-    if ((h === 'en' || h === 'es') && h !== lang) setLang(h);
+    if (LANGS.indexOf(h) >= 0 && h !== lang) setLang(h);
   });
 
   var initial = 'en';
   var h = location.hash.slice(1);
-  if (h === 'en' || h === 'es') initial = h;
+  if (LANGS.indexOf(h) >= 0) initial = h;
   else {
     var saved = null;
     try { saved = localStorage.getItem('nmp-lang'); } catch (e) {}
-    if (saved === 'en' || saved === 'es') initial = saved;
-    else if ((navigator.language || '').toLowerCase().indexOf('es') === 0) initial = 'es';
+    var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+    if (LANGS.indexOf(saved) >= 0) initial = saved;
+    else if (LANGS.indexOf(nav) >= 0) initial = nav;
   }
   setLang(initial);
 })();

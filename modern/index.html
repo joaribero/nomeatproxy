@@ -130,13 +130,19 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--marker);
 .status { color: var(--good); font-size: .9rem; }
 footer { color: var(--muted); font-size: .85rem; display: grid; gap: 4px; }
 footer a { color: var(--ink); }
+footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); max-width: 62ch; }
+.lang { flex-wrap: wrap; }
 </style>
 
 <main>
   <div class="topbar">
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="es" aria-pressed="false" title="Español">ES</button>
+      <button type="button" data-lang="pt" aria-pressed="false" title="Português">PT</button>
+      <button type="button" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+      <button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+      <button type="button" data-lang="it" aria-pressed="false" title="Italiano">IT</button>
     </div>
   </div>
 
@@ -274,12 +280,14 @@ footer a { color: var(--ink); }
     </div>
   </section>
 
-  <footer data-t="footer">
-    <p>Inspired by <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p>
-    <p>Ironically, this page was made with AI. A human read every word before publishing it, though.</p>
+  <footer>
+    <p class="disclaimer" data-t="disclaimer">This page is tongue-in-cheek. It isn't aimed at anyone in particular, and it's not against AI (AI helped make it, after all). If someone sent you this link, they're not mad at you. They just want to help you faster.</p>
+    <p data-t="f-inspired">Inspired by <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p>
+    <p data-t="f-ai">Ironically, this page was made with AI. A human read every word before publishing it, though.</p>
   </footer>
 </main>
 
+<script src="langs.js"></script>
 <script>
 (function () {
   var ES = {
@@ -324,12 +332,24 @@ footer a { color: var(--ink); }
     'profile-label': `Texto para tu estado o descripción`,
     'profile-text': `Por favor, no me hagas de meat proxy 🥩 Si tu IA tiene preguntas para mí, léelas y pregúntame con tus propias palabras: joaribero.github.io/nomeatproxy`,
     'copy': `Copiar texto`,
-    'footer': `<p>Inspirado en <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p><p>Irónicamente, esta página se hizo con IA. Eso sí, una persona leyó cada palabra antes de publicarla.</p>`
+    'disclaimer': `Esta página es medio en broma. No apunta a nadie en particular y no está en contra de la IA (al fin y al cabo, la IA ayudó a hacerla). Si alguien te envió este enlace, no está enojado contigo. Solo quiere poder ayudarte más rápido.`,
+    'f-inspired': `Inspirado en <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.`,
+    'f-ai': `Irónicamente, esta página se hizo con IA. Eso sí, una persona leyó cada palabra antes de publicarla.`
   };
   var UI = {
     en: { copied: 'Copied', selected: 'Selected. Press Ctrl+C to copy.' },
     es: { copied: 'Copiado', selected: 'Seleccionado. Presiona Ctrl+C para copiar.' }
   };
+  var T = { es: ES };
+  var EXTRA = (window.NMP && window.NMP.langs) || {};
+  Object.keys(EXTRA).forEach(function (k) {
+    T[k] = window.NMP.modern(EXTRA[k]);
+    UI[k] = { copied: EXTRA[k].copied, selected: EXTRA[k].selected };
+  });
+  var LANGS = ['en', 'es'].concat(Object.keys(EXTRA));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+    if (LANGS.indexOf(b.dataset.lang) < 0) b.hidden = true;
+  });
   var lang = 'en';
   var copyStatus = document.getElementById('copy-status');
 
@@ -347,14 +367,15 @@ footer a { color: var(--ink); }
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
 
   function setLang(l) {
-    lang = l === 'es' ? 'es' : 'en';
+    lang = LANGS.indexOf(l) >= 0 ? l : 'en';
     document.documentElement.lang = lang;
+    var D = T[lang] || {};
     tEls.forEach(function (el) {
-      var v = lang === 'es' && ES[el.dataset.t] != null ? ES[el.dataset.t] : el._en;
+      var v = D[el.dataset.t] != null ? D[el.dataset.t] : el._en;
       if (el.tagName === 'TEXTAREA') el.value = v; else el.innerHTML = v;
     });
     aEls.forEach(function (el) {
-      el.setAttribute('aria-label', lang === 'es' && ES[el.dataset.ta] ? ES[el.dataset.ta] : el._enA);
+      el.setAttribute('aria-label', D[el.dataset.ta] ? D[el.dataset.ta] : el._enA);
     });
     langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     copyStatus.textContent = '';
@@ -368,17 +389,18 @@ footer a { color: var(--ink); }
   });
   window.addEventListener('hashchange', function () {
     var h = location.hash.slice(1);
-    if ((h === 'en' || h === 'es') && h !== lang) setLang(h);
+    if (LANGS.indexOf(h) >= 0 && h !== lang) setLang(h);
   });
 
   var initial = 'en';
   var h = location.hash.slice(1);
-  if (h === 'en' || h === 'es') initial = h;
+  if (LANGS.indexOf(h) >= 0) initial = h;
   else {
     var saved = null;
     try { saved = localStorage.getItem('nmp-lang'); } catch (e) {}
-    if (saved === 'en' || saved === 'es') initial = saved;
-    else if ((navigator.language || '').toLowerCase().indexOf('es') === 0) initial = 'es';
+    var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+    if (LANGS.indexOf(saved) >= 0) initial = saved;
+    else if (LANGS.indexOf(nav) >= 0) initial = nav;
   }
   setLang(initial);
 })();
