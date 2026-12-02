@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ne sois pas un meat proxy · No Meat Proxy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Layout: one reading column; two chat "screenshots" (bad / good) are the centerpiece. Highlighter yellow marks the one question that mattered. EN/ES switch top right. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --fg: #161A22;
+  --muted: #5A6273;
+  --line: #DCE1EA;
+  --ink: #2D4BD6;
+  --marker: #FFE45C;
+  --marker-fg: #161A22;
+  --bad: #C8352B;
+  --good: #1E7A4F;
+  --bot-bg: #EEF1F6;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141A; --surface: #1A1E27; --fg: #E9ECF2; --muted: #9AA3B5; --line: #2B3140;
+    --ink: #8FA4FF; --marker: #E8C93A; --marker-fg: #11141A; --bad: #FF7A6E; --good: #5CCB93; --bot-bg: #222734;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141A; --surface: #1A1E27; --fg: #E9ECF2; --muted: #9AA3B5; --line: #2B3140;
+  --ink: #8FA4FF; --marker: #E8C93A; --marker-fg: #11141A; --bad: #FF7A6E; --good: #5CCB93; --bot-bg: #222734;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 700px; margin: 0 auto; padding-block: 24px 72px; display: grid; gap: 64px; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; line-height: 1.02; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; line-height: 1.15; }
+p { margin: 0; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 58ch; }
+.small { font-size: 1rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink); }
+section, header { display: grid; gap: 20px; }
+mark { background: var(--marker); color: var(--marker-fg); padding: 0 .15em; border-radius: 2px; }
+h1 mark { padding: 0 .1em; }
+
+/* Language switch */
+.topbar { display: flex; justify-content: flex-end; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang button { border: 0; background: transparent; color: var(--muted); font: 500 .78rem var(--f-mono); letter-spacing: .06em; padding: 6px 12px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* Dictionary entry */
+.dict { border-left: 4px solid var(--ink); padding: 6px 0 6px 18px; display: grid; gap: 6px; }
+.dict .term { font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; }
+.dict .pos { font-family: var(--f-body); font-style: italic; font-weight: 400; color: var(--muted); font-size: 1rem; margin-left: 8px; }
+.dict .pron { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-weight: 400; margin-left: 8px; }
+.dict .ex { color: var(--muted); font-style: italic; }
+
+/* Pipeline */
+.pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: .85rem; }
+.node { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 10px; }
+.node.you { border: 2px dashed var(--bad); color: var(--bad); }
+.arrow { color: var(--muted); }
+
+/* Chat */
+.label { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; }
+.label .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.label.bad { color: var(--bad); } .label.bad .dot { background: var(--bad); }
+.label.good { color: var(--good); } .label.good .dot { background: var(--good); }
+.chat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 18px; min-width: 0; }
+.msg { display: grid; grid-template-columns: 36px 1fr; gap: 12px; min-width: 0; }
+.avatar { width: 36px; height: 36px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; font-weight: 600; font-size: .85rem; color: #fff; }
+.a1 { background: #6B5BD6; } .a2 { background: #1F8A86; }
+.who { font-weight: 600; font-size: .95rem; }
+.who time { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: 6px; }
+.body { min-width: 0; font-size: .95rem; line-height: 1.55; overflow-wrap: anywhere; }
+.body p + p, .body p + ol, .body ol + p { margin-top: 8px; }
+.body ol { margin: 6px 0 0; padding-left: 22px; }
+.body li { margin-top: 2px; }
+.botish { background: var(--bot-bg); border-radius: 8px; padding: 12px 14px; margin-top: 4px; }
+.botish p + p, .botish p + ol, .botish ol + p { margin-top: 8px; }
+.botish ol { margin: 6px 0 0; padding-left: 22px; }
+abbr { text-decoration: underline dotted var(--bad); text-underline-offset: 3px; text-decoration-thickness: 2px; cursor: help; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .92rem; color: var(--muted); }
+.notes li { display: flex; gap: 10px; align-items: baseline; }
+.key { flex: none; font-family: var(--f-mono); font-size: .75rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--fg); }
+.key.k-abbr { text-decoration: underline dotted var(--bad); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.key.k-mark { background: var(--marker); color: var(--marker-fg); border-color: transparent; }
+
+/* Reasons */
+.reasons { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.reasons li { display: grid; gap: 4px; }
+.reasons strong { font-size: 1.05rem; }
+.reasons span { color: var(--muted); }
+
+/* Steps */
+.steps { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; color: var(--ink); }
+.steps strong { display: block; }
+.steps span { color: var(--muted); }
+
+/* Excuses */
+.faq { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.faq div { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.faq dt { font-weight: 600; }
+.faq dd { margin: 0; color: var(--muted); }
+
+.test { border-left: 4px solid var(--marker); padding: 4px 0 4px 18px; font-size: 1.15rem; }
+
+/* Share */
+.share { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 12px; }
+.share textarea { width: 100%; box-sizing: border-box; font: 500 .95rem/1.5 var(--f-mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; resize: none; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn { font: 600 .95rem var(--f-body); background: var(--ink); color: var(--surface); border: 0; border-radius: 6px; padding: 10px 16px; cursor: pointer; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.status { color: var(--good); font-size: .9rem; }
+footer { color: var(--muted); font-size: .85rem; display: grid; gap: 4px; }
+footer a { color: var(--ink); }
+footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); max-width: 62ch; }
+.lang { flex-wrap: wrap; }
+</style>
+
+<meta name="description" content="Tu transfères les questions de ton agent IA à tes collègues ? Lis-les d'abord et pose-les avec tes propres mots. Une page façon nohello pour ton profil Slack ou Teams.">
+<link rel="canonical" href="https://no-meatproxy.com/fr/">
+<link rel="alternate" hreflang="en" href="https://no-meatproxy.com/">
+<link rel="alternate" hreflang="es" href="https://no-meatproxy.com/es/">
+<link rel="alternate" hreflang="pt" href="https://no-meatproxy.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://no-meatproxy.com/fr/">
+<link rel="alternate" hreflang="de" href="https://no-meatproxy.com/de/">
+<link rel="alternate" hreflang="it" href="https://no-meatproxy.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://no-meatproxy.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2D4BD6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="No Meat Proxy">
+<meta property="og:title" content="Ne sois pas un meat proxy · No Meat Proxy">
+<meta property="og:description" content="Tu transfères les questions de ton agent IA à tes collègues ? Lis-les d'abord et pose-les avec tes propres mots. Une page façon nohello pour ton profil Slack ou Teams.">
+<meta property="og:url" content="https://no-meatproxy.com/fr/">
+<meta property="og:image" content="https://no-meatproxy.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ne sois pas un meat proxy · No Meat Proxy">
+<meta name="twitter:description" content="Tu transfères les questions de ton agent IA à tes collègues ? Lis-les d'abord et pose-les avec tes propres mots. Une page façon nohello pour ton profil Slack ou Teams.">
+<meta name="twitter:image" content="https://no-meatproxy.com/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ne sois pas un meat proxy · No Meat Proxy","description":"Tu transfères les questions de ton agent IA à tes collègues ? Lis-les d'abord et pose-les avec tes propres mots. Une page façon nohello pour ton profil Slack ou Teams.","inLanguage":"fr","url":"https://no-meatproxy.com/fr/","isPartOf":{"@type":"WebSite","name":"No Meat Proxy","url":"https://no-meatproxy.com/"},"about":{"@type":"DefinedTerm","name":"meat proxy","description":"Personne dont la seule contribution à une conversation consiste à copier les messages d'un agent IA vers d'autres humains, puis à recoller les réponses. Ajoute de la latence. Retire le contexte. Attend quand même un merci."}}</script>
+<style>.lang a { color: var(--muted); font: 500 .78rem var(--f-mono); letter-spacing: .06em; padding: 6px 12px; text-decoration: none; } .lang a[aria-current="page"] { background: var(--ink); color: var(--surface); } .lang a:focus-visible { outline: 3px solid var(--marker); outline-offset: -3px; }</style>
+</head><body><main>
+  <div class="topbar">
+    <div class="lang" role="navigation" aria-label="Language / Idioma"><a href="/" hreflang="en" lang="en" title="English">EN</a><a href="/es/" hreflang="es" lang="es" title="Español">ES</a><a href="/pt/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/fr/" hreflang="fr" lang="fr" title="Français" aria-current="page">FR</a><a href="/de/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/it/" hreflang="it" lang="it" title="Italiano">IT</a></div>
+  </div>
+
+  <header>
+    <p class="eyebrow">À mettre dans ton profil Slack. Ou Teams. On ne juge pas.</p>
+    <h1>Ne sois pas un <mark>meat proxy</mark>.</h1>
+    <p class="lead">Si ton agent IA a des questions pour moi, lis-les d'abord. Ensuite, demande-moi ce que tu ne sais toujours pas, avec tes propres mots.</p>
+  </header>
+
+  <section aria-label="Définition">
+    <div class="dict">
+      <div class="term">meat proxy<span class="pron">/miːt ˈprɒk.si/</span><span class="pos">nom, de l'anglais</span></div>
+      <p>Personne dont la seule contribution à une conversation consiste à copier les messages d'un agent IA vers d'autres humains, puis à recoller les réponses. Ajoute de la latence. Retire le contexte. Attend quand même un merci.</p>
+      <p class="ex">« J'ai demandé à Dwight ce dont il avait besoin, et il m'a recollé les mêmes 40 lignes. Un vrai meat proxy. »</p>
+    </div>
+    <div class="pipe" aria-label="Comment fonctionne un meat proxy"><span class="node">Agent</span><span class="arrow">→</span><span class="node you">Toi (Ctrl+C, Ctrl+V)</span><span class="arrow">→</span><span class="node">Moi</span><span class="arrow">→</span><span class="node you">Toi (Ctrl+C, Ctrl+V)</span><span class="arrow">→</span><span class="node">Agent</span></div>
+  </section>
+
+  <section aria-labelledby="bad">
+    <div class="label bad" id="bad"><span class="dot"></span><span>À éviter</span></div>
+    <div class="chat">
+      <div class="msg">
+        <div class="avatar a1" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
+        <div class="body">
+          <div class="who">Dwight S. <time>10:42</time></div>
+          <div class="botish"><p>Bonjour ! 👋 Je te contacte au sujet de l'intégration du module de rapprochement. J'ai identifié quelques questions qui m'aideraient à avancer efficacement.</p><p><strong>Contexte :</strong> le flux <abbr title="Extract, Transform, Load">ETL</abbr> actuel vers le <abbr title="Data warehouse">DWH</abbr> ingère les enregistrements du <abbr title="System of record">SOR</abbr> via <abbr title="Change data capture">CDC</abbr>, mais j'ai détecté de possibles incohérences dans le mapping des <abbr title="Primary key">PK</abbr> composites par rapport au modèle canonique défini dans l'<abbr title="Architecture Decision Record #14">ADR-14</abbr>.</p><p><strong>Questions :</strong></p><ol><li>Quelle est la stratégie d'idempotence attendue pour les retries du consumer ?</li><li>Existe-t-il un <abbr title="Service level agreement">SLA</abbr> défini pour la latence end-to-end du pipeline ?</li><li>Le schéma de partitionnement actuel tient-il compte de la croissance prévue ?</li><li>Faut-il maintenir la rétrocompatibilité avec la v1 du contrat ?</li><li>Qui est l'owner du topic des événements de facturation ?</li><li><mark>Dois-je utiliser la nouvelle table clients ou l'ancienne ?</mark></li><li>Existe-t-il une documentation sur les conventions de nommage ?</li></ol><p>Dans l'attente de ta réponse pour pouvoir avancer. Merci beaucoup ! 🙌</p></div>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="avatar a2" title="Oscar M."><canvas data-avatar="oscar" width="10" height="10" aria-hidden="true"></canvas></div>
+        <div class="body">
+          <div class="who">Oscar M. <time>11:30</time></div>
+          <p>Pardon, tu essaies de faire quoi, exactement ?</p>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="avatar a1" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
+        <div class="body">
+          <div class="who">Dwight S. <time>11:31</time></div>
+          <div class="botish">
+            <p>Excellente question ! Merci pour la précision. Sur la base de ta réponse, j'ai quelques questions complémentaires : …</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="notes"><li><span class="key k-abbr">SOR</span>Des sigles que l'agent a trouvés dans ton code. Personne en dehors de ta session ne sait ce qu'ils veulent dire.</li><li><span class="key">1–5, 7</span>Des questions que l'agent a posées parce que tu ne lui as jamais dit ce que tu faisais. Tu aurais pu répondre à la plupart.</li><li><span class="key k-mark">6</span>La seule question qui comptait, enterrée au milieu.</li></ul>
+  </section>
+
+  <section aria-labelledby="good">
+    <div class="label good" id="good"><span class="dot"></span><span>À faire</span></div>
+    <div class="chat">
+      <div class="msg">
+        <div class="avatar a1" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
+        <div class="body">
+          <div class="who">Dwight S. <time>10:42</time></div>
+          <p>Salut Oscar, j'ajoute le rapprochement au rapport des factures. J'utilise la nouvelle table clients ou l'ancienne ? Dans la nouvelle, je ne trouve pas les clients désactivés.</p>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="avatar a2" title="Oscar M."><canvas data-avatar="oscar" width="10" height="10" aria-hidden="true"></canvas></div>
+        <div class="body">
+          <div class="who">Oscar M. <time>10:44</time></div>
+          <p>La nouvelle. Les clients désactivés ont status = inactive 👍</p>
+        </div>
+      </div>
+    </div>
+    <p class="lead small">Même problème. Une question, deux minutes. Personne n'a eu besoin de jouer les détectives.</p>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Pourquoi c'est si agaçant ?</h2>
+    <ul class="reasons"><li><strong>Tu t'es épargné l'effort de comprendre. Pas moi.</strong><span>Copier-coller t'a pris dix secondes. Le déchiffrer me prend dix minutes. Bonne affaire, pour toi.</span></li><li><strong>Ton agent parle son propre dialecte.</strong><span>Des sigles, des noms de fichiers, des décisions lues dans ton dépôt. Hors de ta session, c'est du charabia.</span></li><li><strong>La plupart de ses questions viennent d'un manque de contexte.</strong><span>Quand un agent ne sait pas ce que tu veux, il pose des questions sur tout. Ce contexte, c'est toi qui l'as. Pas moi.</span></li><li><strong>Si tu ne comprends pas la question, tu ne comprendras pas la réponse.</strong><span>Alors tu vas recoller ma réponse à l'agent, et on recommence. Encore et encore.</span></li></ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Avant de m'écrire</h2>
+    <ol class="steps"><li><div><strong>Lis les questions de ton agent.</strong><span>Toutes. Oui, en entier. C'est l'étape qu'on ne peut pas sauter.</span></div></li><li><div><strong>Réponds à celles que tu peux.</strong><span>La plupart disparaissent quand tu expliques à l'agent ce que tu essaies vraiment de faire.</span></div></li><li><div><strong>Trouve ce qui te bloque vraiment.</strong><span>C'est presque toujours une seule question. Parfois deux.</span></div></li><li><div><strong>Écris-la toi-même.</strong><span>Ce que tu fais, ce que tu as besoin de savoir, ce que tu as déjà essayé. Trois lignes suffisent.</span></div></li><li><div><strong>Joins la réponse de l'agent si ça aide.</strong><span>Sous ta question, comme référence. Jamais à sa place.</span></div></li></ol>
+  </section>
+
+  <section aria-labelledby="excuses">
+    <h2 id="excuses">« Mais… »</h2>
+    <dl class="faq"><div><dt>« C'est plus rapide. »</dt><dd>Pour toi.</dd></div><div><dt>« Mon agent écrit mieux que moi. »</dt><dd>Alors il peut répondre à ses propres questions.</dd></div><div><dt>« Je vais juste passer ta réponse à mon agent. »</dt><dd>C'est littéralement la définition en haut de cette page.</dd></div><div><dt>« Donc je n'ai pas le droit d'utiliser l'IA ? »</dt><dd>Bien sûr que si. Utilise-la pour réfléchir, planifier ou corriger ton texte. Comprends juste ce que tu envoies.</dd></div></dl>
+    <p class="test">Si tu ne peux pas expliquer la question à voix haute sans la lire, elle n'est pas prête à être envoyée.</p>
+  </section>
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">Mets-le dans ton profil</h2>
+    <div class="share">
+      <label for="status-text" class="eyebrow">Texte pour ton statut ou ta bio</label>
+      <textarea id="status-text" rows="2" readonly="">Pas de meat proxy avec moi, merci 🥩 Si ton IA a des questions pour moi, lis-les et pose-les avec tes propres mots : no-meatproxy.com</textarea>
+      <div class="row">
+        <button type="button" class="btn" id="copy">Copier le texte</button>
+        <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Cette page est à prendre au second degré. Elle ne vise personne en particulier et n'est pas contre l'IA (c'est d'ailleurs l'IA qui a aidé à la faire). Si quelqu'un t'a envoyé ce lien, il ne t'en veut pas. Il veut juste t'aider plus vite.</p>
+    <p>Inspiré de <a href="https://nohello.net" target="_blank" rel="noopener">nohello.net</a>.</p>
+    <p>Ironiquement, cette page a été faite avec l'IA. Mais un humain a relu chaque mot avant de la publier.</p>
+  </footer>
+</main>
+
+
+
+
+<script src="/avatars.js"></script>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var ta = document.getElementById('status-text'), st = document.getElementById('copy-status');
+  var fallback = function () { ta.focus(); ta.select(); st.textContent = "Sélectionné. Appuie sur Ctrl+C pour copier."; };
+  try { navigator.clipboard.writeText(ta.value).then(function () { st.textContent = "Copié"; }, fallback); }
+  catch (e) { fallback(); }
+});
+</script></body></html>
