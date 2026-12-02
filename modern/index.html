@@ -82,7 +82,7 @@ h1 mark { padding: 0 .1em; }
 .label.good { color: var(--good); } .label.good .dot { background: var(--good); }
 .chat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 18px; min-width: 0; }
 .msg { display: grid; grid-template-columns: 36px 1fr; gap: 12px; min-width: 0; }
-.avatar { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-weight: 600; font-size: .85rem; color: #fff; }
+.avatar { width: 36px; height: 36px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; font-weight: 600; font-size: .85rem; color: #fff; }
 .a1 { background: #6B5BD6; } .a2 { background: #1F8A86; }
 .who { font-weight: 600; font-size: .95rem; }
 .who time { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: 6px; }
@@ -156,7 +156,7 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
     <div class="dict">
       <div class="term">meat proxy<span class="pron">/miːt ˈprɒk.si/</span><span class="pos" data-t="pos">noun</span></div>
       <p data-t="def">A human whose entire contribution to a conversation is copying messages from an AI agent to other humans, and pasting the replies back. Adds latency. Removes context. Still expects a thank-you.</p>
-      <p class="ex" data-t="ex">"I asked Dave what he needed, and he pasted the same 40 lines again. Total meat proxy."</p>
+      <p class="ex" data-t="ex">"I asked Dwight what he needed, and he pasted the same 40 lines again. Total meat proxy."</p>
     </div>
     <div class="pipe" data-t="pipe" data-ta="pipe-aria" aria-label="How a meat proxy works">
       <span class="node">Agent</span><span class="arrow">→</span>
@@ -171,9 +171,9 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
     <div class="label bad" id="bad"><span class="dot"></span><span data-t="bad-label">Please don't</span></div>
     <div class="chat">
       <div class="msg">
-        <div class="avatar a1">DK</div>
+        <div class="avatar a1" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
         <div class="body">
-          <div class="who">Dave K. <time>10:42</time></div>
+          <div class="who">Dwight S. <time>10:42</time></div>
           <div class="botish" data-t="bad-m1">
             <p>Hi there! 👋 I'm reaching out regarding the reconciliation module integration. I've identified a few questions that would help me move forward efficiently.</p>
             <p><strong>Context:</strong> the current <abbr title="Extract, Transform, Load">ETL</abbr> flow into the <abbr title="Data warehouse">DWH</abbr> ingests records from the <abbr title="System of record">SOR</abbr> via <abbr title="Change data capture">CDC</abbr>, but I've detected potential inconsistencies in composite <abbr title="Primary key">PK</abbr> mapping relative to the canonical model defined in <abbr title="Architecture Decision Record #14">ADR-14</abbr>.</p>
@@ -192,16 +192,16 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
         </div>
       </div>
       <div class="msg">
-        <div class="avatar a2">LP</div>
+        <div class="avatar a2" title="Oscar M."><canvas data-avatar="oscar" width="10" height="10" aria-hidden="true"></canvas></div>
         <div class="body">
-          <div class="who">Lucy P. <time>11:30</time></div>
+          <div class="who">Oscar M. <time>11:30</time></div>
           <p data-t="bad-m2">Sorry, what are you actually trying to do?</p>
         </div>
       </div>
       <div class="msg">
-        <div class="avatar a1">DK</div>
+        <div class="avatar a1" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
         <div class="body">
-          <div class="who">Dave K. <time>11:31</time></div>
+          <div class="who">Dwight S. <time>11:31</time></div>
           <div class="botish">
             <p data-t="bad-m3">Great question! Thanks for clarifying. Based on your response, I have a few follow-up questions: …</p>
           </div>
@@ -219,16 +219,16 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
     <div class="label good" id="good"><span class="dot"></span><span data-t="good-label">Please do</span></div>
     <div class="chat">
       <div class="msg">
-        <div class="avatar a1">DK</div>
+        <div class="avatar a1" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
         <div class="body">
-          <div class="who">Dave K. <time>10:42</time></div>
-          <p data-t="good-m1">Hey Lucy, I'm adding reconciliation to the invoices report. Should I use the new customers table or the old one? I can't find deactivated customers in the new one.</p>
+          <div class="who">Dwight S. <time>10:42</time></div>
+          <p data-t="good-m1">Hey Oscar, I'm adding reconciliation to the invoices report. Should I use the new customers table or the old one? I can't find deactivated customers in the new one.</p>
         </div>
       </div>
       <div class="msg">
-        <div class="avatar a2">LP</div>
+        <div class="avatar a2" title="Oscar M."><canvas data-avatar="oscar" width="10" height="10" aria-hidden="true"></canvas></div>
         <div class="body">
-          <div class="who">Lucy P. <time>10:44</time></div>
+          <div class="who">Oscar M. <time>10:44</time></div>
           <p data-t="good-m2">New one. Deactivated customers have status = inactive 👍</p>
         </div>
       </div>
@@ -287,6 +287,7 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
   </footer>
 </main>
 
+<script src="avatars.js"></script>
 <script src="langs.js"></script>
 <script>
 (function () {
@@ -297,7 +298,7 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
     'def-aria': `Definición`,
     'pos': `sustantivo, del inglés`,
     'def': `Persona cuyo único aporte a una conversación es copiar los mensajes de un agente de IA a otras personas y pegarle las respuestas de vuelta. Agrega demora. Quita contexto. Igual espera que le den las gracias.`,
-    'ex': `"Le pregunté a Dave qué necesitaba y me volvió a pegar las mismas 40 líneas. Un meat proxy total."`,
+    'ex': `"Le pregunté a Dwight qué necesitaba y me volvió a pegar las mismas 40 líneas. Un meat proxy total."`,
     'pipe': `<span class="node">Agente</span><span class="arrow">→</span><span class="node you">Tú (Ctrl+C, Ctrl+V)</span><span class="arrow">→</span><span class="node">Yo</span><span class="arrow">→</span><span class="node you">Tú (Ctrl+C, Ctrl+V)</span><span class="arrow">→</span><span class="node">Agente</span>`,
     'pipe-aria': `Cómo funciona un meat proxy`,
     'bad-label': `Así no`,
@@ -318,7 +319,7 @@ footer .disclaimer { font-size: .92rem; padding-bottom: 12px; margin-bottom: 4px
     'bad-m3': `¡Excelente pregunta! Gracias por aclararlo. En base a tu respuesta, tengo algunas preguntas más: …`,
     'notes': `<li><span class="key k-abbr">SOR</span>Siglas que el agente sacó de tu código. Nadie fuera de tu sesión sabe qué significan.</li><li><span class="key">1–5, 7</span>Preguntas que el agente hizo porque nunca le contaste qué estabas haciendo. La mayoría las podías responder tú.</li><li><span class="key k-mark">6</span>La única pregunta que importaba, enterrada en el medio.</li>`,
     'good-label': `Así sí`,
-    'good-m1': `Hola Lucy, estoy agregando la conciliación al reporte de facturas. ¿Uso la tabla de clientes nueva o la vieja? En la nueva no encuentro a los clientes dados de baja.`,
+    'good-m1': `Hola Oscar, estoy agregando la conciliación al reporte de facturas. ¿Uso la tabla de clientes nueva o la vieja? En la nueva no encuentro a los clientes dados de baja.`,
     'good-m2': `La nueva. Los dados de baja tienen estado = inactivo 👍`,
     'good-lead': `Mismo problema. Una pregunta, dos minutos. Nadie tuvo que hacer de detective.`,
     'why-h2': `¿Por qué molesta tanto?`,

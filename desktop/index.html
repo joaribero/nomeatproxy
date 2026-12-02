@@ -230,13 +230,13 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
           <div class="dialog">
             <canvas id="warn-px" width="12" height="12" aria-hidden="true"></canvas>
             <div style="display:grid; gap:6px">
-              <p><strong data-t="warn-1">Dave K. sent you 214 words.</strong></p>
-              <p class="small" data-t="warn-2">Questions: 7. Unexplained acronyms: 8. Words written by Dave: 0.</p>
+              <p><strong data-t="warn-1">Dwight S. sent you 214 words.</strong></p>
+              <p class="small" data-t="warn-2">Questions: 7. Unexplained acronyms: 8. Words written by Dwight: 0.</p>
               <p class="say" id="warn-msg" hidden></p>
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn ghost" id="warn-ask" data-t="warn-ask">Ask Dave</button>
+            <button type="button" class="btn ghost" id="warn-ask" data-t="warn-ask">Ask Dwight</button>
             <button type="button" class="btn" id="warn-read" data-t="warn-read">Read anyway</button>
           </div>
         </div>
@@ -251,9 +251,9 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
             <div class="ph" data-t="bad-ph">Thread · 3 messages</div>
             <div class="rows">
               <div class="msg">
-                <div class="av dk">DK</div>
+                <div class="av dk" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
                 <div class="body">
-                  <div class="who">Dave K. <time>10:42</time></div>
+                  <div class="who">Dwight S. <time>10:42</time></div>
                   <div class="bot" data-t="bad-m1">
                     <p>Hi there! 👋 I'm reaching out regarding the reconciliation module integration. I've identified a few questions that would help me move forward efficiently.</p>
                     <p><strong>Context:</strong> the current <abbr title="Extract, Transform, Load">ETL</abbr> flow into the <abbr title="Data warehouse">DWH</abbr> ingests records from the <abbr title="System of record">SOR</abbr> via <abbr title="Change data capture">CDC</abbr>, but I've detected potential inconsistencies in composite <abbr title="Primary key">PK</abbr> mapping relative to the canonical model defined in <abbr title="Architecture Decision Record #14">ADR-14</abbr>.</p>
@@ -272,16 +272,16 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
                 </div>
               </div>
               <div class="msg">
-                <div class="av lp">LP</div>
+                <div class="av lp" title="Oscar M."><canvas data-avatar="oscar" width="10" height="10" aria-hidden="true"></canvas></div>
                 <div class="body">
-                  <div class="who">Lucy P. <time>11:30</time></div>
+                  <div class="who">Oscar M. <time>11:30</time></div>
                   <p data-t="bad-m2">Sorry, what are you actually trying to do?</p>
                 </div>
               </div>
               <div class="msg">
-                <div class="av dk">DK</div>
+                <div class="av dk" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
                 <div class="body">
-                  <div class="who">Dave K. <time>11:31</time></div>
+                  <div class="who">Dwight S. <time>11:31</time></div>
                   <div class="bot"><p data-t="bad-m3">Great question! Thanks for clarifying. Based on your response, I have a few follow-up questions: …</p></div>
                 </div>
               </div>
@@ -328,7 +328,7 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
         <div class="wb">
           <div class="term">meat proxy<span class="pron" data-t="dict-pos">/miːt ˈprɒk.si/ · noun</span></div>
           <p data-t="dict-def">A human whose entire contribution to a conversation is copying messages from an AI agent to other humans, and pasting the replies back. Adds latency. Removes context. Still expects a thank-you.</p>
-          <p class="ex" data-t="dict-ex">"I asked Dave what he needed, and he pasted the same 40 lines again. Total meat proxy."</p>
+          <p class="ex" data-t="dict-ex">"I asked Dwight what he needed, and he pasted the same 40 lines again. Total meat proxy."</p>
           <div class="pipe" data-t="pipe" data-ta="pipe-aria" aria-label="How a meat proxy works">
             <span class="node">Agent</span><span>→</span><span class="node you">You (Ctrl+C, Ctrl+V)</span><span>→</span><span class="node">Me</span><span>→</span><span class="node you">You (Ctrl+C, Ctrl+V)</span><span>→</span><span class="node">Agent</span>
           </div>
@@ -343,16 +343,16 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
             <div class="ph" data-t="good-ph">Thread · resolved in 2 minutes</div>
             <div class="rows">
               <div class="msg">
-                <div class="av dk">DK</div>
+                <div class="av dk" title="Dwight S."><canvas data-avatar="dwight" width="10" height="10" aria-hidden="true"></canvas></div>
                 <div class="body">
-                  <div class="who">Dave K. <time>10:42</time></div>
-                  <p data-t="good-m1">Hey Lucy, I'm adding reconciliation to the invoices report. Should I use the new customers table or the old one? I can't find deactivated customers in the new one.</p>
+                  <div class="who">Dwight S. <time>10:42</time></div>
+                  <p data-t="good-m1">Hey Oscar, I'm adding reconciliation to the invoices report. Should I use the new customers table or the old one? I can't find deactivated customers in the new one.</p>
                 </div>
               </div>
               <div class="msg">
-                <div class="av lp">LP</div>
+                <div class="av lp" title="Oscar M."><canvas data-avatar="oscar" width="10" height="10" aria-hidden="true"></canvas></div>
                 <div class="body">
-                  <div class="who">Lucy P. <time>10:44</time></div>
+                  <div class="who">Oscar M. <time>10:44</time></div>
                   <p data-t="good-m2">New one. Deactivated customers have status = inactive 👍</p>
                 </div>
               </div>
@@ -422,6 +422,7 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
   <canvas class="steak" id="steak" width="16" height="15" aria-hidden="true"></canvas>
 </div>
 
+<script src="avatars.js"></script>
 <script src="langs.js"></script>
 <script>
 (function () {
@@ -434,9 +435,9 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
     'hero-ph': `Estado actual`,
     'hero-list': `<li><div>Recibiendo mensajes de 214 palabras escritos por agentes.</div></li><li><div>Descifrando siglas que nadie explicó.</div></li><li><div>Esperando una pregunta escrita por un humano.</div></li>`,
     'warn-h2': `Mensaje entrante`,
-    'warn-1': `Dave K. te envió 214 palabras.`,
-    'warn-2': `Preguntas: 7. Siglas sin explicar: 8. Palabras escritas por Dave: 0.`,
-    'warn-ask': `Preguntarle a Dave`, 'warn-read': `Leer igual`,
+    'warn-1': `Dwight S. te envió 214 palabras.`,
+    'warn-2': `Preguntas: 7. Siglas sin explicar: 8. Palabras escritas por Dwight: 0.`,
+    'warn-ask': `Preguntarle a Dwight`, 'warn-read': `Leer igual`,
     'bad-title': `Así no`,
     'bad-desc': `Un hilo con pinta de real, reconstruido con fines científicos. Pasa el mouse por las siglas subrayadas, si te animas.`,
     'bad-ph': `Hilo · 3 mensajes`,
@@ -469,12 +470,12 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
     'dict-h2': `Diccionario`,
     'dict-pos': `/miːt ˈprɒk.si/ · sustantivo, del inglés`,
     'dict-def': `Persona cuyo único aporte a una conversación es copiar los mensajes de un agente de IA a otras personas y pegarle las respuestas de vuelta. Agrega demora. Quita contexto. Igual espera que le den las gracias.`,
-    'dict-ex': `"Le pregunté a Dave qué necesitaba y me volvió a pegar las mismas 40 líneas. Un meat proxy total."`,
+    'dict-ex': `"Le pregunté a Dwight qué necesitaba y me volvió a pegar las mismas 40 líneas. Un meat proxy total."`,
     'pipe': `<span class="node">Agente</span><span>→</span><span class="node you">Tú (Ctrl+C, Ctrl+V)</span><span>→</span><span class="node">Yo</span><span>→</span><span class="node you">Tú (Ctrl+C, Ctrl+V)</span><span>→</span><span class="node">Agente</span>`,
     'pipe-aria': `Cómo funciona un meat proxy`,
     'good-title': `Así sí`,
     'good-ph': `Hilo · resuelto en 2 minutos`,
-    'good-m1': `Hola Lucy, estoy agregando la conciliación al reporte de facturas. ¿Uso la tabla de clientes nueva o la vieja? En la nueva no encuentro a los clientes dados de baja.`,
+    'good-m1': `Hola Oscar, estoy agregando la conciliación al reporte de facturas. ¿Uso la tabla de clientes nueva o la vieja? En la nueva no encuentro a los clientes dados de baja.`,
     'good-m2': `La nueva. Los dados de baja tienen estado = inactivo 👍`,
     'good-small': `Mismo problema. Una pregunta. Nadie tuvo que hacer de detective.`,
     'why-h2': `por_que.txt`,
@@ -499,8 +500,8 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
   };
   var UI = {
     en: {
-      nope: "Nice try. You can't close this one. Neither can Dave's colleagues.",
-      wait: 'Dave asked his agent. Please wait…',
+      nope: "Nice try. You can't close this one. Neither can Dwight's colleagues.",
+      wait: 'Dwight asked his agent. Please wait…',
       count: function (n) { return n + ' of 5 completed'; },
       ready: 'Ready. Close your agent and start typing.',
       copied: 'Copied', selected: 'Selected. Press Ctrl+C.',
@@ -508,8 +509,8 @@ textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 var(--f-mono); co
       locale: 'en-GB'
     },
     es: {
-      nope: 'Buen intento. Esta no se puede cerrar. Los compañeros de Dave tampoco pueden.',
-      wait: 'Dave le preguntó a su agente. Espera un momento…',
+      nope: 'Buen intento. Esta no se puede cerrar. Los compañeros de Dwight tampoco pueden.',
+      wait: 'Dwight le preguntó a su agente. Espera un momento…',
       count: function (n) { return n + ' de 5 completados'; },
       ready: 'Listo. Cierra tu agente y empieza a escribir.',
       copied: 'Copiado', selected: 'Seleccionado. Presiona Ctrl+C.',
