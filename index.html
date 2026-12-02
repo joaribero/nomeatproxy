@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Meat Proxy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root { --bg: #F3F5F8; --surface: #FFFFFF; --fg: #161A22; --muted: #5A6273; --line: #DCE1EA; --ink: #2D4BD6; --desk: #FF5A0A; }
+@media (prefers-color-scheme: dark) { :root { --bg: #11141A; --surface: #1A1E27; --fg: #E9ECF2; --muted: #9AA3B5; --line: #2B3140; --ink: #8FA4FF; color-scheme: dark; } }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 "Instrument Sans", "Segoe UI", system-ui, sans-serif; padding: 0 16px; }
+main { max-width: 720px; margin: 0 auto; padding: 64px 0; display: grid; gap: 32px; }
+h1 { font: 800 clamp(2.2rem, 6vw, 3.4rem)/1.05 "Bricolage Grotesque", "Segoe UI", sans-serif; margin: 0; letter-spacing: -.02em; }
+p { margin: 0; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.card { display: grid; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); text-decoration: none; }
+a.card:hover, a.card:focus-visible { border-color: var(--ink); outline: none; }
+.swatch { height: 90px; border-radius: 6px; margin-bottom: 8px; }
+.s-modern { background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--line); border: 1px solid var(--line); display: grid; place-items: center; font: 800 1.3rem "Bricolage Grotesque", sans-serif; }
+.s-modern span { background: #FFE45C; color: #161A22; padding: 0 .2em; }
+.s-desktop { background: var(--desk); border: 4px solid #CFC6BC; position: relative; }
+.s-desktop::after { content: ""; position: absolute; left: 18%; top: 18%; width: 55%; height: 55%; background: #FCEEE2; border-top: 10px solid #EBD5C2; }
+strong { font-size: 1.1rem; }
+.es { font-size: .95rem; }
+</style>
+<main>
+  <h1>No Meat Proxy</h1>
+  <p>Two designs, same message. Which one do you like more?<br><span class="es">Dos diseños, el mismo mensaje. ¿Cuál te gusta más?</span></p>
+  <div class="cards">
+    <a class="card" href="modern/">
+      <div class="swatch s-modern"><span>meat proxy</span></div>
+      <strong>A · Modern</strong>
+      <p>Clean, one column, light and dark mode.</p>
+    </a>
+    <a class="card" href="desktop/">
+      <div class="swatch s-desktop"></div>
+      <strong>B · Desktop</strong>
+      <p>Retro desktop with draggable windows.</p>
+    </a>
+  </div>
+</main>
